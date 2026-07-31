@@ -104,7 +104,13 @@ all passing under `-race`, including:
 - Transition correctness for grant, revoke, membership *update*, row moves
   between scopes, and project-delete cascades in both replication orders.
 - The engine's authorization backstop (`unauthorized_drops`) stayed at zero
-  through every live-path test and both benchmarks.
+  through the entire leak suite. In the fan-out benchmark it fired 5-2,354
+  times per run at 500+ subscribers (see `results/fanout.json`): clients
+  connect while membership grants are still in flight in the WAL, the
+  subscribe-time SQL join sees rows the stream-position index has not
+  authorized yet, and the engine suppresses them — the rows are re-delivered
+  by the move-in when the grant arrives. That is the backstop doing exactly
+  its job, and it is why connect-time races cannot leak.
 
 ## Run it
 
