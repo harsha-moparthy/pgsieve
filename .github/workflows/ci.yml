@@ -1,0 +1,27 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Locate Postgres binaries (preinstalled on runners)
+        run: |
+          BIN=$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1)
+          echo "PGSIEVE_PG_BIN=$BIN" >> "$GITHUB_ENV"
+          "$BIN/initdb" --version
+      - name: gofmt
+        run: test -z "$(gofmt -l .)"
+      - name: vet
+        run: go vet ./...
+      - name: tests (unit + leak suite, race detector)
+        run: go test -race -count=1 ./...
+      - name: bench smoke
+        run: go run ./cmd/bench -fanout 50 -writes 10 -sharded-users 50 -sharded-writes 200 -out /tmp/bench

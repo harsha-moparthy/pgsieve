@@ -1,0 +1,62 @@
+[
+  {
+    "subscribers": 100,
+    "writes": 100,
+    "deliveries": 10000,
+    "p50_ms": 1.615,
+    "p90_ms": 2.356,
+    "p99_ms": 3.385,
+    "max_ms": 4.404,
+    "deliveries_per_sec": 4731.516970430427,
+    "unauthorized_drops": 0,
+    "heap_mb": 10
+  },
+  {
+    "subscribers": 500,
+    "writes": 100,
+    "deliveries": 50000,
+    "p50_ms": 3.723,
+    "p90_ms": 5.499,
+    "p99_ms": 7.733,
+    "max_ms": 13.588,
+    "deliveries_per_sec": 23620.0451235169,
+    "unauthorized_drops": 5,
+    "heap_mb": 106
+  },
+  {
+    "subscribers": 1000,
+    "writes": 100,
+    "deliveries": 100000,
+    "p50_ms": 6.454,
+    "p90_ms": 9.722,
+    "p99_ms": 12.955,
+    "max_ms": 20.143,
+    "deliveries_per_sec": 47972.941357508054,
+    "unauthorized_drops": 658,
+    "heap_mb": 173
+  },
+  {
+    "subscribers": 2500,
+    "writes": 100,
+    "deliveries": 250000,
+    "p50_ms": 28.446,
+    "p90_ms": 37.731,
+    "p99_ms": 51.33,
+    "max_ms": 75.322,
+    "deliveries_per_sec": 74882.16355537517,
+    "unauthorized_drops": 1500,
+    "heap_mb": 578
+  },
+  {
+    "subscribers": 5000,
+    "writes": 100,
+    "deliveries": 500000,
+    "p50_ms": 94.871,
+    "p90_ms": 216.158,
+    "p99_ms": 679.368,
+    "max_ms": 968.936,
+    "deliveries_per_sec": 63485.30214212203,
+    "unauthorized_drops": 2354,
+    "heap_mb": 985
+  }
+]

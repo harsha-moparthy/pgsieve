@@ -1,0 +1,49 @@
+pgsieve leak suite — 2026-07-31 06:09 UTC
+host: Apple M4 Pro, 48 GB RAM, macOS 26.5.2
+postgres: psql (PostgreSQL) 16.14 (Homebrew)
+go: go version go1.26.5 darwin/arm64
+
+=== RUN   TestLiveScoping
+--- PASS: TestLiveScoping (0.20s)
+=== RUN   TestGrantMoveInOrdering
+--- PASS: TestGrantMoveInOrdering (0.00s)
+=== RUN   TestRevokeMoveOutOrderingAndQuiescence
+--- PASS: TestRevokeMoveOutOrderingAndQuiescence (0.15s)
+=== RUN   TestTaskMovedBetweenScopes
+--- PASS: TestTaskMovedBetweenScopes (0.10s)
+=== RUN   TestSnapshotAuthorizationSuppression
+--- PASS: TestSnapshotAuthorizationSuppression (0.00s)
+=== RUN   TestProjectDeleteCascadeBothOrders
+=== RUN   TestProjectDeleteCascadeBothOrders/members-first
+=== RUN   TestProjectDeleteCascadeBothOrders/tasks-first
+--- PASS: TestProjectDeleteCascadeBothOrders (0.21s)
+    --- PASS: TestProjectDeleteCascadeBothOrders/members-first (0.10s)
+    --- PASS: TestProjectDeleteCascadeBothOrders/tasks-first (0.10s)
+=== RUN   TestMembershipUpdateActsAsRevokeGrant
+--- PASS: TestMembershipUpdateActsAsRevokeGrant (0.00s)
+=== RUN   TestUpsertIdempotency
+--- PASS: TestUpsertIdempotency (0.00s)
+=== RUN   TestGrantRevokeFlapNeverLeaks
+--- PASS: TestGrantRevokeFlapNeverLeaks (0.39s)
+=== RUN   TestIndex
+--- PASS: TestIndex (0.00s)
+=== RUN   TestSubBatchingAndClose
+--- PASS: TestSubBatchingAndClose (0.02s)
+PASS
+ok  	github.com/harsha-moparthy/pgsieve/internal/engine	2.600s
+=== RUN   TestInitialSnapshotIsScoped
+--- PASS: TestInitialSnapshotIsScoped (0.21s)
+=== RUN   TestLiveChangesAreScoped
+--- PASS: TestLiveChangesAreScoped (0.21s)
+=== RUN   TestGrantAndRevokeTransitions
+--- PASS: TestGrantAndRevokeTransitions (0.54s)
+=== RUN   TestTaskMovedBetweenProjects
+--- PASS: TestTaskMovedBetweenProjects (0.22s)
+=== RUN   TestRevocationRaceHammer
+    e2e_test.go:377: hammer: 13028 events, 459 tasks converged, 30 grant/revoke cycles
+--- PASS: TestRevocationRaceHammer (0.52s)
+=== RUN   TestSubscribeUnderLoad
+    e2e_test.go:424: subscribe-under-load: converged on 1947 tasks
+--- PASS: TestSubscribeUnderLoad (0.55s)
+PASS
+ok  	github.com/harsha-moparthy/pgsieve/e2e	6.778s
